@@ -1,4 +1,4 @@
-# Executive 72 — prototype 0.5
+# Executive 72 — prototype 0.6
 Independent CK My Apps web calculator inspired by the Sinclair Executive Type 1 (1972). The keypad uses the Type 1 adding-machine approach: 25 += 10 -= displays 15; 7 × 8 += displays 56. K retains the multiplier or divisor for subsequent entered numbers. C resets, CI clears entry. Not a chip emulator.
 
 Extract the entire ZIP and open index.html. Gear below the +/− key opens Settings with English/Greek, a localized guide, supplied donation QR plus PayPal link, and supplied logo with creator credits. Language and the three casing finishes (Classic Black, White & Black, Black & Ivory) persist locally. On startup a bilingual optional support dialog offers PayPal or Skip. PWA files enable installation and offline usage on HTTPS after the first successful online load; optional PayPal and credits links require internet. Analytics loads only on ckmyapps.github.io. No deployment performed.
