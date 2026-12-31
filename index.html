@@ -147,11 +147,28 @@ dialog::backdrop{background:#0a0b09b8}
  .lower{height:10px;flex-basis:10px}
  .foot{height:13px;flex-basis:13px}
 }
+
+/* v0.8 — only the casing/background fills the mobile viewport.
+   Preserve the exact v0.7 dimensions and alignment of the LED and all keys. */
+@media (max-width: 600px) and (orientation: portrait) {
+ body{background:#252825}
+ body:has(.device[data-finish="white"]){background:#e9eeea;color:#202722}
+ body:has(.device[data-finish="ivory"]){background:#30332f}
+ .device,.device[data-finish="white"],.device[data-finish="ivory"]{
+  background:transparent;border-color:transparent;box-shadow:none;border-radius:0;
+ }
+ .device .seam,.device[data-finish="white"] .seam,.device[data-finish="ivory"] .seam{
+  background:transparent;box-shadow:none;
+ }
+ .device .foot,.device[data-finish="white"] .foot,.device[data-finish="ivory"] .foot{
+  background:transparent;border-color:transparent;box-shadow:none;
+ }
+}
 </style></head><body><main><section id="device" class="device" data-finish="black" aria-label="Executive 72 calculator"><header class="header"><span>Executive 72</span><span class="brand">CKMYAPPS</span></header><div class="display" id="panel"><div class="digits" id="digits" aria-hidden="true"></div><output id="reading" class="sr" aria-live="polite">0</output></div><div class="spacer"></div><div class="keys" id="keys"><button type="button" class="key aux gear" id="settingsOpen" aria-label="Settings" title="Settings"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10.4 2h3.2l.5 2.4a8 8 0 0 1 1.5.6l2.1-1.3 2.3 2.3-1.3 2.1c.3.5.5 1 .6 1.5l2.5.5v3.2l-2.5.5a8 8 0 0 1-.6 1.5l1.3 2.1-2.3 2.3-2.1-1.3a8 8 0 0 1-1.5.6l-.5 2.5h-3.2l-.5-2.5a8 8 0 0 1-1.5-.6l-2.1 1.3-2.3-2.3 1.3-2.1a8 8 0 0 1-.6-1.5L2.2 13.3v-3.2l2.5-.5c.1-.5.3-1 .6-1.5L4 6l2.3-2.3L8.4 5c.5-.3 1-.5 1.5-.6L10.4 2ZM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg><i aria-hidden="true"></i></button><button type="button" class="key aux power" id="power" aria-pressed="true" aria-label="Power"><span id="powerValue">ON</span><i aria-hidden="true"></i></button><button type="button" class="key aux decimals" id="decimals" aria-label="Decimal places"><span data-i="decimal" class="small-label">DECIMAL</span><span id="decimalValue">F</span><i aria-hidden="true"></i></button></div><div class="lower"></div><div class="seam"></div><div class="foot"></div></section><dialog id="settings" aria-labelledby="settingsTitle"><div class="settings-header"><h2 id="settingsTitle" data-i="settings">Settings</h2><button id="settingsClose" aria-label="Close">×</button></div><div class="settings-body">
 <div class="setting-row"><label for="language" data-i="language">Language</label><select id="language"><option value="el">Ελληνικά</option><option value="en" selected>English</option></select></div>
 <div class="setting-row"><label for="finish" data-i="finish">Casing color</label><select id="finish"><option value="black" data-i="black">Classic Black</option><option value="white" data-i="white">White &amp; Black</option><option value="ivory" data-i="ivory">Black &amp; Ivory</option></select></div><details id="guide"><summary data-i="guide">How to use</summary><div id="guideText"></div></details>
 <details><summary data-i="donate">Donate via PayPal</summary><p data-i="donatetext">If you enjoy Executive 72, you can support CK My Apps with an optional donation.</p><img class="qr" src="paypal-qr.jpg" alt="PayPal donation QR code"><a class="settings-link" href="https://www.paypal.com/donate/?hosted_button_id=UR3QDVNHJ22GA" target="_blank" rel="noopener noreferrer" data-i="pay">Donate via PayPal</a></details>
-<details><summary data-i="credits">Credits</summary><img class="creditlogo" src="credits-logo.png" alt="CK My Apps logo"><div class="creditstext"><strong>Created by Christos A. Kazantzoglou</strong><p><a class="settings-link" href="https://ckmyapps.substack.com" target="_blank" rel="noopener noreferrer">CK My Apps</a></p><p data-i="tribute">An independent tribute to the slim electronic calculator of 1972. Not a hardware emulator.</p><p>Executive 72 · v0.7</p></div></details>
+<details><summary data-i="credits">Credits</summary><img class="creditlogo" src="credits-logo.png" alt="CK My Apps logo"><div class="creditstext"><strong>Created by Christos A. Kazantzoglou</strong><p><a class="settings-link" href="https://ckmyapps.substack.com" target="_blank" rel="noopener noreferrer">CK My Apps</a></p><p data-i="tribute">An independent tribute to the slim electronic calculator of 1972. Not a hardware emulator.</p><p>Executive 72 · v0.8</p></div></details>
 </div></dialog><dialog id="support" aria-labelledby="supportTitle"><h2 id="supportTitle" data-i="supportTitle">Support CK My Apps</h2><p data-i="supportText">If you like, you can support the development of new apps with an optional donation.</p><a id="supportDonate" href="https://www.paypal.com/donate/?hosted_button_id=UR3QDVNHJ22GA" target="_blank" rel="noopener noreferrer" data-i="supportDonate">Donate via PayPal ↗</a><button id="supportSkip" data-i="skip">Skip</button></dialog></main><script src="engine.js"></script><script>
 let lang=(navigator.language||'').toLowerCase().startsWith('el')?'el':'en';try{const saved=localStorage.getItem('executive72-language');if(saved==='el'||saved==='en')lang=saved}catch{};const c=new Calculator(),ns='http://www.w3.org/2000/svg';
 const patterns={'0':'ab cdef'.replace(/ /g,''),'1':'bc','2':'abdeg','3':'abcdg','4':'bcfg','5':'acdfg','6':'acdefg','7':'abc','8':'abcdefg','9':'abcdfg','-':'g','E':'adefg',' ':'','':'',};
